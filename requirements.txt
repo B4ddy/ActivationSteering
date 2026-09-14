@@ -1,0 +1,26 @@
+# Evaluations-Pipeline "Activation Steering" - Versionen des finalen Laufs
+# (Python 3.10.0, Windows 11, NVIDIA GeForce RTX 5070 Ti, CUDA 12.8)
+#
+# Installation:
+#   python -m venv .venv
+#   .venv\Scripts\pip install -r requirements.txt
+#
+# Blackwell-GPUs (sm_120) benoetigen einen CUDA-12.8-Build von PyTorch. Der
+# finale Lauf nutzte den Nightly-Build 2.12.0.dev20260316+cu128; da Nightly-
+# Builds nicht dauerhaft vorgehalten werden, ist ein stabiler cu128-Build
+# (>= 2.7) gleichwertig einsetzbar. Auf anderen GPUs ggf. cu126/cpu waehlen.
+# Die tatsaechlich verwendeten Versionen werden zusaetzlich in jeder
+# Ergebnisdatei unter "environment" gespeichert.
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch>=2.7
+transformers==4.51.3
+tokenizers==0.21.1
+huggingface-hub==0.31.1
+safetensors==0.5.3
+datasets==4.7.0
+numpy==1.22.0
+scipy==1.11.4
+pandas==1.5.3
+matplotlib==3.8.4
+protobuf==6.30.2
